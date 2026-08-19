@@ -1,0 +1,334 @@
+/* ---------- Reset & tokens ---------- */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #1e1f26;
+  --bg-alt: #26282f;
+  --bg-pane: #1a1b21;
+  --border: #363842;
+  --text: #e6e6ea;
+  --text-dim: #9a9ba5;
+  --accent: #7aa2f7;
+  --accent-hover: #9dbaf9;
+  --code-bg: #2b2d36;
+  --quote-bar: #4b4e5c;
+  --font-mono: "JetBrains Mono", "Fira Code", "Consolas", "SFMono-Regular", monospace;
+  --font-sans: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg: #f5f5f7;
+  --bg-alt: #ffffff;
+  --bg-pane: #ffffff;
+  --border: #dcdce2;
+  --text: #202127;
+  --text-dim: #6b6c76;
+  --accent: #3b5bdb;
+  --accent-hover: #5675e8;
+  --code-bg: #eef0f5;
+  --quote-bar: #c3c5d1;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--bg-alt);
+  color: var(--text);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 0.85rem;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.05s ease;
+}
+
+button:hover {
+  background: var(--code-bg);
+  border-color: var(--accent);
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+/* ---------- Header ---------- */
+.app-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px;
+  background: var(--bg-alt);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.brand-icon {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--accent);
+  font-size: 1.1rem;
+}
+
+.brand h1 {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.toolbar {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.header-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+#download-btn {
+  color: var(--accent);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* ---------- Mobile tabs (hidden on desktop) ---------- */
+.mobile-tabs {
+  display: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-alt);
+}
+
+.tab-btn {
+  flex: 1;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 10px;
+  border-bottom: 2px solid transparent;
+}
+
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ---------- Workspace / panes ---------- */
+.workspace {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.pane {
+  flex: 1 1 50%;
+  min-width: 0;
+  overflow-y: auto;
+  background: var(--bg-pane);
+}
+
+.editor-pane {
+  border-right: 1px solid var(--border);
+}
+
+.editor {
+  width: 100%;
+  height: 100%;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 20px;
+  tab-size: 2;
+}
+
+.editor::placeholder {
+  color: var(--text-dim);
+}
+
+.preview {
+  padding: 24px 32px;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+/* ---------- Preview content styling ---------- */
+.preview h1,
+.preview h2,
+.preview h3 {
+  line-height: 1.3;
+  margin: 1.2em 0 0.5em;
+  font-weight: 700;
+}
+
+.preview h1:first-child,
+.preview h2:first-child,
+.preview h3:first-child {
+  margin-top: 0;
+}
+
+.preview h1 {
+  font-size: 1.9rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.3em;
+}
+
+.preview h2 {
+  font-size: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.25em;
+}
+
+.preview h3 {
+  font-size: 1.2rem;
+}
+
+.preview p {
+  margin: 0.8em 0;
+}
+
+.preview strong {
+  font-weight: 700;
+}
+
+.preview em {
+  font-style: italic;
+}
+
+.preview a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.preview a:hover {
+  text-decoration: underline;
+  color: var(--accent-hover);
+}
+
+.preview code {
+  font-family: var(--font-mono);
+  background: var(--code-bg);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.88em;
+}
+
+.preview pre {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+
+.preview pre code {
+  background: none;
+  padding: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.preview blockquote {
+  margin: 1em 0;
+  padding: 0.4em 1em;
+  border-left: 4px solid var(--quote-bar);
+  color: var(--text-dim);
+  background: var(--bg-alt);
+  border-radius: 0 6px 6px 0;
+}
+
+.preview blockquote p {
+  margin: 0.3em 0;
+}
+
+.preview ul,
+.preview ol {
+  margin: 0.8em 0;
+  padding-left: 1.6em;
+}
+
+.preview li {
+  margin: 0.25em 0;
+}
+
+.preview hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5em 0;
+}
+
+.preview:empty::before {
+  content: "La vista previa aparecerá aquí...";
+  color: var(--text-dim);
+  font-style: italic;
+}
+
+/* ---------- Responsive: mobile toggle ---------- */
+@media (max-width: 768px) {
+  .toolbar {
+    order: 3;
+    width: 100%;
+  }
+
+  .mobile-tabs {
+    display: flex;
+  }
+
+  .workspace {
+    position: relative;
+  }
+
+  .pane {
+    display: none;
+    flex: 1 1 100%;
+  }
+
+  .workspace.view-edit .editor-pane {
+    display: block;
+  }
+
+  .workspace.view-preview .preview-pane {
+    display: block;
+  }
+
+  .editor-pane {
+    border-right: none;
+  }
+
+  .preview {
+    padding: 18px;
+  }
+}

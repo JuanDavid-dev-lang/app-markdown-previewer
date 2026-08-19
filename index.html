@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markdown Live Previewer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">M↓</span>
+      <h1>Markdown Live Previewer</h1>
+    </div>
+
+    <div class="toolbar" role="toolbar" aria-label="Herramientas de formato">
+      <button type="button" data-action="bold" title="Negrita (Ctrl+B)"><strong>B</strong></button>
+      <button type="button" data-action="italic" title="Itálica (Ctrl+I)"><em>I</em></button>
+      <button type="button" data-action="heading" title="Encabezado">H</button>
+      <button type="button" data-action="list" title="Lista con viñetas">• List</button>
+      <button type="button" data-action="ordered-list" title="Lista numerada">1. List</button>
+      <button type="button" data-action="link" title="Insertar enlace">🔗</button>
+      <button type="button" data-action="code" title="Código inline">&lt;/&gt;</button>
+    </div>
+
+    <div class="header-actions">
+      <button type="button" id="theme-toggle" title="Cambiar tema">🌙</button>
+      <button type="button" id="download-btn" title="Descargar archivo .md">⬇ Descargar .md</button>
+    </div>
+  </header>
+
+  <div class="mobile-tabs">
+    <button type="button" class="tab-btn active" data-view="edit">Editar</button>
+    <button type="button" class="tab-btn" data-view="preview">Preview</button>
+  </div>
+
+  <main class="workspace">
+    <section class="pane editor-pane" id="editor-pane">
+      <textarea
+        id="editor"
+        class="editor"
+        spellcheck="false"
+        placeholder="Escribe tu markdown aquí..."
+      ></textarea>
+    </section>
+
+    <section class="pane preview-pane" id="preview-pane">
+      <div id="preview" class="preview"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
